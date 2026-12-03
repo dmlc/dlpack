@@ -7,10 +7,18 @@
 cmake_minimum_required(VERSION 3.16 FATAL_ERROR)
 
 ####
-# Set variables:
-#   * PROJECT_NAME
-#   * PROJECT_VERSION
-project(dlpack VERSION 0.6 LANGUAGES C CXX)
+# Use the public header version for the installed CMake package.
+set(dlpack_version_header "${CMAKE_CURRENT_SOURCE_DIR}/include/dlpack/dlpack.h")
+set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS "${dlpack_version_header}")
+foreach(component IN ITEMS MAJOR MINOR)
+    file(STRINGS "${dlpack_version_header}" dlpack_version_define LIMIT_COUNT 1
+        REGEX "^#[ \t]*define[ \t]+DLPACK_${component}_VERSION[ \t]+[0-9]+")
+    if(NOT dlpack_version_define)
+        message(FATAL_ERROR "Missing DLPACK_${component}_VERSION in ${dlpack_version_header}")
+    endif()
+    string(REGEX MATCH "[0-9]+" dlpack_version_${component} "${dlpack_version_define}")
+endforeach()
+project(dlpack VERSION "${dlpack_version_MAJOR}.${dlpack_version_MINOR}" LANGUAGES C CXX)
 
 #####
 # Change the default build type from Debug to Release, while still
