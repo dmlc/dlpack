@@ -126,6 +126,12 @@ typedef enum {
   kDLTPUHost = 20,
   /*! \brief Huawei Ascend NPU device */
   kDLAscend = 21,
+  /*! \brief Zhenwu PPU accelerator */
+  kDLPPU = 22,
+  /*! \brief Pinned host memory for Zhenwu PPU */
+  kDLPPUHost = 23,
+  /*! \brief Managed/unified memory for Zhenwu PPU */
+  kDLPPUManaged = 24,
 } DLDeviceType;
 
 /*!
